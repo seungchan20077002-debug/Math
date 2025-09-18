@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>스마트촌 수학 공식/개념 앱 (샘플)</title>
+<style>
+  :root{--bg:#f6f8fb;--card:#fff;--accent:#2b6cb0;--muted:#6b7280}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:#0f172a}
+  .app{max-width:1100px;margin:18px auto;padding:18px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  h1{font-size:1.05rem;margin:0}
+  .note{font-size:0.88rem;color:var(--muted)}
+  .download-btn{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:8px 12px;border-radius:8px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+  .card{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 1px 4px rgba(11,15,30,0.05)}
+  .grade-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;border-radius:8px;border:1px dashed #e6eef8;background:linear-gradient(180deg,#fff,#fbfdff);cursor:pointer}
+  .grade-btn:hover{transform:translateY(-4px)}
+  .subject-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .subject-btn{flex:1;padding:10px;border-radius:8px;background:var(--accent);color:white;border:none;cursor:pointer}
+  .back-btn{background:transparent;border:none;color:var(--accent);cursor:pointer;font-weight:600}
+  .content-area{height:60vh;overflow:auto;padding:12px;border-radius:10px;border:1px solid #eaeef6;background:linear-gradient(180deg,#fff,#fbfdff)}
+  .entry{padding:12px;border-radius:8px;margin-bottom:10px;background:linear-gradient(180deg,#fff,#fcfdff);border:1px solid #eef4ff}
+  .entry h3{margin:0 0 6px 0}
+  .entry p{margin:0 0 6px 0;color:#123}
+  .source{font-size:0.85rem;color:var(--muted)}
+  .topbar{display:flex;align-items:center;gap:8px}
+  .small{font-size:0.9rem;color:var(--muted)}
+  footer{margin-top:12px;font-size:0.85rem;color:var(--muted);text-align:center}
+  @media (max-width:520px){.content-area{height:55vh}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>스마트촌 수학 공식·개념 안내 (샘플)</h1>
+      <div class="note">학년을 선택하고, 기하(시하) 또는 대수(대수)를 선택하세요.</div>
+    </div>
+    <div class="topbar">
+      <button class="download-btn" id="downloadBtn">Download index.html</button>
+    </div>
+  </header>
+
+  <!-- 학년 선택 화면 -->
+  <div id="gradeScreen" class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <strong>학년 선택</strong>
+      <span class="small">초등 1학년 ~ 고등 3학년</span>
+    </div>
+    <div style="margin-top:12px" class="grid" id="gradesGrid">
+      <!-- JS가 버튼들 생성 -->
+    </div>
+    <div class="note" style="margin-top:8px">샘플: 각 학년별 핵심 공식/개념을 미리 넣어두었습니다. 실제 교육자료(검증된 출처)로 교체하세요.</div>
+  </div>
+
+  <!-- 과목 선택 화면 -->
+  <div id="subjectScreen" class="card" style="display:none;margin-top:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <button class="back-btn" id="backToGrades">&larr; 뒤로</button>
+        <strong id="selectedGradeLabel" style="margin-left:8px"></strong>
+      </div>
+      <div class="small">학년을 바꾸려면 뒤로가기를 누르세요.</div>
+    </div>
+
+    <div style="margin-top:12px">
+      <div class="subject-row">
+        <button class="subject-btn" data-subject="geometry">기하 (시하)</button>
+        <button class="subject-btn" data-subject="algebra">대수 (대수)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 내용 화면 -->
+  <div id="contentScreen" class="card" style="display:none;margin-top:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <button class="back-btn" id="backToSubjects">&larr; 뒤로</button>
+        <strong id="contentTitle" style="margin-left:8px"></strong>
+      </div>
+      <div class="small">스크롤하여 내용을 확인하세요.</div>
+    </div>
+
+    <div class="content-area" id="contentArea" tabindex="0" aria-live="polite" style="margin-top:12px">
+      <!-- 항목들이 여기에 들어감 -->
+    </div>
+  </div>
+
+  <footer>
+    이 파일을 그대로 GitHub 리포지토리에 올리면 GitHub Pages로 배포할 수 있습니다. (README에 출처 표기 권장)
+  </footer>
+</div>
+
+<script>
+/* ... JS 생략: 이미 제공한 코드와 동일 ... */
+</script>
+</body>
+</html>
